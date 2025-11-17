@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Table</title>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to bottom, #ffffff, #5e5454ad);
+            }
+
+        .form {
+            border: 1px solid rgb(33, 35, 34);
+            border-radius: 10px;
+            background-color: rgba(69, 79, 83, 0.4);
+            padding: 20px;
+        }
+
+        #tableData {
+            border: 1px solid rgba(0, 0, 255, 0.541);
+            background-color: rgba(135, 207, 235, 0.4);
+            border-radius: 5px;
+            width: 50%;
+        }
+
+        button {
+            padding: 5px 10px;
+            border: none;
+            border: 1px solid rgb(54, 54, 64);
+            background-color: rgb(127, 196, 223);
+            color: black;
+            border-radius: 5px;
+
+        }
+
+        table {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Employee Table</h1>
+    <div class="form">
+        <form action="">
+            <table id="table">
+                <tr>
+                    <td>Name</td>
+                    <td><input type="text" id="name"></td>
+                </tr>
+                <tr>
+                    <td>Age</td>
+                    <td><input type="number" name="age" id="age"></td>
+                </tr>
+                <tr>
+                    <td>Salary</td>
+                    <td><input type="number" name="salary" id="salary"></td>
+                </tr>
+                <tr>
+                    <td>Department</td>
+                    <td><input type="text" id="department"></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    <div id="update">
+        <button type="submit" onclick="addData()">Submit</button>
+    </div>
+    <table id="tableData" border="1" cellspacing="0" cellpadding="10px">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Salary</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+
+    </table>
+
+    <script>
+        let selectedRow;
+
+        function addData() {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let salary = document.getElementById("salary").value;
+            let department = document.getElementById("department").value;
+            let table = document.getElementById("tableData");
+
+            if (!name || !age || !salary || !department) {
+                alert("Fill all the fields")
+            }
+            else {
+                let row = table.insertRow();
+                row.insertCell(0).textContent = name;
+                row.insertCell(1).textContent = age;
+                row.insertCell(2).textContent = salary;
+                row.insertCell(3).textContent = department;
+
+                row.insertCell(4).innerHTML = `<button onclick="edit(this)">Edit</button>
+        <button onclick="del(this)">Delete</button>`;
+
+                clearAll();
+            }
+        }
+
+        function edit(button) {
+            selectedRow = button.parentElement.parentElement;
+            let btn = document.getElementById("update");
+
+            document.getElementById("name").value = selectedRow.cells[0].textContent;
+            document.getElementById("age").value = selectedRow.cells[1].textContent;
+            document.getElementById("salary").value = selectedRow.cells[2].textContent;
+            document.getElementById("department").value = selectedRow.cells[3].textContent;
+
+            btn.innerHTML = `<button onclick="update()">Update</button>`;
+        }
+
+        function update() {
+            selectedRow.cells[0].textContent = document.getElementById("name").value;
+            selectedRow.cells[1].textContent = document.getElementById("age").value;
+            selectedRow.cells[2].textContent = document.getElementById("salary").value;
+            selectedRow.cells[3].textContent = document.getElementById("department").value;
+
+            document.getElementById("update").innerHTML = `<button type="submit" onclick="addData()">Submit</button>`;
+            clearAll();
+            alert("Record Updated Successfully")
+
+        }
+
+        function del(button) {
+            let row = button.parentElement.parentElement;
+            row.remove();
+            alert("Record Deleted")
+        }
+
+        function clearAll() {
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+            document.getElementById("salary").value = "";
+            document.getElementById("department").value = "";
+
+        }
+    </script>
+</body>
+
+</html>

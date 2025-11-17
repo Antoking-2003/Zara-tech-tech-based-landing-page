@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zara Technologies</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#logo"><img src="./assets/data-management.png" alt="imglogo" width="50px"
+                        height="50px"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                    <div class="navbar-nav p-3">
+                        <a class="nav-link active " href="#">Zara|Teck</a>
+                        <div class="d-flex gap-3">
+                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                            <a class="nav-link active" href="#About">About</a>
+                            <a class="nav-link active" href="#">Services</a>
+                            <a class="nav-link active" href="./table.html">table</a>
+                            <a class="nav-link active " href="#">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <section id="main">
+            <div class="container">
+                <h1 class="text-center mt-4">Welcome to Zara Technologies</h1>
+                <p class="text-center">Your trusted partner in innovative tech solutions.</p>
+                <button type="button" class="btn btn-primary btn-lg ">Learn more</button>
+            </div>
+        </section>
+    </header>
+    <section id="about">
+        <div class="About-section container border border-3 border-dark p-4 mt-5 rounded">
+            <h3>About</h3>
+            <p>At Zara Technologies, we are committed to delivering innovative and reliable technology solutions that
+                empower businesses and individuals to grow in the digital era.
+                Our mission is to combine creativity, technology, and expertise to build impactful software, web, and
+                digital products that solve real-world challenges.We specialize in providing custom software
+                development,
+                web design, mobile app development, and IT consulting services. With a passionate team of skilled
+                developers
+                and designers, Zara Technologies ensures quality, performance, and customer satisfaction in every
+                project.
+            </p>
+        </div>
+    </section>
+    <article id="card">
+        <center>
+            <h4 class="mt-5 text-center">Our Technologies</h4>
+            <div class=" container row row-cols-1 row-cols-md-3 g-5 mt-2 d-flex">
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="./assets/representation-user-experience-interface-design.jpg" class="card-img-top"
+                            alt="img" height="280px">
+                        <div class="card-body">
+                            <h5 class="card-title">UI & UX</h5>
+                            <p class="card-text">We craft clean, creative, and user-friendly designs that provide an
+                                excellent
+                                experience for your customers. Our focus is on making every click simple, smooth, and
+                                visually
+                                appealing.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="./assets/top-view-hand-holding-smartphone.jpg" class="card-img-top" alt="img">
+                        <div class="card-body">
+                            <h5 class="card-title">Travel
+                                Automation Solutions.</h5>
+                            <p class="card-text">We develop smart automation tools for the travel industry — from
+                                booking
+                                systems to trip management — helping businesses save time, reduce errors, and improve
+                                customer
+                                satisfaction.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="./assets/male-developer-entering-binary-data-terminal-panel.jpg" class="card-img-top"
+                            alt="img">
+                        <div class="card-body">
+                            <h5 class="card-title">Software Development,</h5>
+                            <p class="card-text">Our team builds reliable and high-performance software tailored to your
+                                business needs. From web applications to management systems, we deliver scalable and
+                                secure
+                                digital solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </center>
+    </article>
+
+    <section class="connect my-5 w-100 ">
+        <h2 class="my-3">Contact Us</h2>
+        <div id="contact">
+            <input type="text" id="name" placeholder="Name" required>
+            <p id="nameAlert"></p>
+
+            <input type="text" id="mail" placeholder="Email id" required>
+            <p id="mailAlert"></p>
+
+            <input type="text" id="subject" placeholder="subject" required>
+            <p id="subjectAlert"></p>
+
+            <textarea rows="5" cols="23" name="message" id="message" placeholder="Message"></textarea>
+            <p id="messageAlert"></p>
+
+            <button class="btn btn-primary" onclick="validate()">Submit</button>
+        </div>
+
+    </section>
+
+    <footer class="py-3">
+        <P>&copy; All Rights Reserved By Zara Technologies</P>
+        <p>2025 | zaratech@gmail.com | Follow Us On : Instagram | Facebook</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+        </script>
+
+
+    <script>
+        function validate() {
+            let name = document.getElementById("name").value.trim();
+            let mail = document.getElementById("mail").value.trim();
+            let subject = document.getElementById("subject").value.trim();
+            let message = document.getElementById("message").value.trim();
+
+            let nameAlert = document.getElementById("nameAlert");
+            let mailAlert = document.getElementById("mailAlert");
+            let subjectAlert = document.getElementById("subjectAlert");
+            let messageAlert = document.getElementById("messageAlert");
+
+            let re = /^[A-Za-z0-9./_%]+@[A-Za-z0-9]+\.[A-Za-z]{2,}$/
+
+            if (!name || !mail || !subject || !message) {
+                alert("Fill all the fields");
+            }
+            else {
+                if (name.length <= 2) {
+                    nameAlert.textContent = "Name can't be this shorter";
+                }
+                else {
+                    nameAlert.textContent = "Looks Good ✔ ";
+                    nameAlert.style.color = "green";
+
+                }
+                if (re.test(mail) === false) {
+                    mailAlert.textContent = "Enter a valid email id";
+                }
+                else {
+                    mailAlert.textContent = "Looks Good ✔";
+                    mailAlert.style.color = "green";
+                }
+                if (subject.length < 5) {
+                    subjectAlert.textContent = "Subject should have atleast 5 characters";
+                }
+                else {
+                    subjectAlert.textContent = "Looks Good ✔";
+                    subjectAlert.style.color = "green";
+                }
+                if (message.length < 20) {
+                    messageAlert.textContent = "Message should have atleast 20 Characters";
+                }
+                else {
+                    messageAlert.textContent = "Looks Good ✔";
+                    nameAlert.style.color = "green";
+                }
+
+                if (name.length >= 2 && re.test(mail) === true && subject.length >= 5 && message.length >= 20) {
+                    alert("Form Submitted Successfully ✅");
+                    clearAll();
+                }
+            }
+
+        }
+
+        function clearAll() {
+            document.getElementById("name").value = "";
+            document.getElementById("mail").value = "";
+            document.getElementById("subject").value = "";
+            document.getElementById("message").value = "";
+            document.getElementById("nameAlert").textContent = "";
+            document.getElementById("mailAlert").textContent = "";
+            document.getElementById("subjectAlert").textContent = "";
+            document.getElementById("messageAlert").textContent = "";
+        }
+    </script>
+</body>
+
+</html>
